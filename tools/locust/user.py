@@ -1,5 +1,4 @@
 from locust import User, between
-from clients.grpc.gateway.locust import GatewayGRPCTaskSet
 
 
 class LocustBaseUser(User):

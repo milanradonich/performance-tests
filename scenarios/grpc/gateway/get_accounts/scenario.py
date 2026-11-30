@@ -1,4 +1,4 @@
-from locust import between, task
+from locust import task
 
 from clients.grpc.gateway.locust import GatewayGRPCTaskSet
 from contracts.services.gateway.accounts.rpc_get_accounts_pb2 import GetAccountsResponse
@@ -59,4 +59,3 @@ class GetAccountsScenarioUser(LocustBaseUser):
     Пользователь Locust, исполняющий сценарий получения счетов.
     """
     tasks = [GetAccountsTaskSet]
-
