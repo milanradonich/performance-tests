@@ -26,6 +26,7 @@ from clients.http.gateway.operations.schema import (
     MakeCashWithdrawalOperationRequestSchema,
     MakeCashWithdrawalOperationResponseSchema
 )
+from tools.routes import APIRoutes
 
 
 class OperationsGatewayHTTPClient(HTTPClient):
@@ -40,9 +41,9 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :return: объект httpx.Response со списком операций
         """
         return self.get(
-            '/api/v1/operations',
+            APIRoutes.OPERATIONS,
             params=QueryParams(**query.model_dump(by_alias=True)),
-            extensions=HTTPClientExtensions(route="/api/v1/operations")
+            extensions=HTTPClientExtensions(route=APIRoutes.OPERATIONS)
         )
 
     def get_operations(self, account_id: str) -> GetOperationsResponseSchema:
@@ -62,9 +63,9 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :return: объект httpx.Response со сводной информацией по операциям
         """
         return self.get(
-            '/api/v1/operations/operations-summary',
+            f'{APIRoutes.OPERATIONS}/operations-summary',
             params=QueryParams(**query.model_dump(by_alias=True)),
-            extensions=HTTPClientExtensions(route="/api/v1/operations/operations-summary")
+            extensions=HTTPClientExtensions(route=f"{APIRoutes.OPERATIONS}/operations-summary")
         )
 
     def get_operations_summary(self, account_id: str) -> GetOperationsSummaryResponseSchema:
@@ -84,8 +85,8 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :return: объект httpx.Response с данными квитанции (включая url на скачивание)
         """
         return self.get(
-            f'/api/v1/operations/operation-receipt/{operation_id}',
-            extensions=HTTPClientExtensions(route="/api/v1/operations/operation-receipt/{operation_id}"))
+            f'{APIRoutes.OPERATIONS}/operation-receipt/{operation_id}',
+            extensions=HTTPClientExtensions(route=f"{APIRoutes.OPERATIONS}/operation-receipt/{{operation_id}}"))
 
     def get_operation_receipt(self, operation_id: str) -> GetOperationReceiptResponseSchema:
         """
@@ -103,8 +104,8 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :return: объект httpx.Response с данными операции
         """
         return self.get(
-            f'/api/v1/operations/{operation_id}',
-            extensions=HTTPClientExtensions(route="/api/v1/operations/{operation_id}")
+            f'{APIRoutes.OPERATIONS}/{operation_id}',
+            extensions=HTTPClientExtensions(route=f"{APIRoutes.OPERATIONS}/{{operation_id}}")
         )
 
     def get_operation(self, operation_id: str) -> GetOperationResponseSchema:
@@ -122,7 +123,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными операции (status, amount, cardId, accountId)
         :return: объект httpx.Response с данными созданной операции
         """
-        return self.post('/api/v1/operations/make-fee-operation', json=request.model_dump(by_alias=True))
+        return self.post(f'{APIRoutes.OPERATIONS}/make-fee-operation', json=request.model_dump(by_alias=True))
 
     def make_fee_operation(self, card_id: str, account_id: str) -> MakeFeeOperationResponseSchema:
         """
@@ -144,7 +145,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными операции (status, amount, cardId, accountId)
         :return: объект httpx.Response с данными созданной операции
         """
-        return self.post('/api/v1/operations/make-top-up-operation', json=request.model_dump(by_alias=True))
+        return self.post(f'{APIRoutes.OPERATIONS}/make-top-up-operation', json=request.model_dump(by_alias=True))
 
     def make_top_up_operation(self, card_id: str, account_id: str) -> MakeTopUpOperationResponseSchema:
         """
@@ -166,7 +167,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными операции (status, amount, cardId, accountId)
         :return: объект httpx.Response с данными созданной операции
         """
-        return self.post('/api/v1/operations/make-cashback-operation', json=request.model_dump(by_alias=True))
+        return self.post(f'{APIRoutes.OPERATIONS}/make-cashback-operation', json=request.model_dump(by_alias=True))
 
     def make_cashback_operation(self, card_id: str, account_id: str) -> MakeCashbackOperationResponseSchema:
         """
@@ -188,7 +189,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными операции (status, amount, cardId, accountId)
         :return: объект httpx.Response с данными созданной операции
         """
-        return self.post('/api/v1/operations/make-transfer-operation', json=request.model_dump(by_alias=True))
+        return self.post(f'{APIRoutes.OPERATIONS}/make-transfer-operation', json=request.model_dump(by_alias=True))
 
     def make_transfer_operation(self, card_id: str, account_id: str) -> MakeTransferOperationResponseSchema:
         """
@@ -210,7 +211,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными операции (status, amount, cardId, accountId, category)
         :return: объект httpx.Response с данными созданной операции
         """
-        return self.post('/api/v1/operations/make-purchase-operation', json=request.model_dump(by_alias=True))
+        return self.post(f'{APIRoutes.OPERATIONS}/make-purchase-operation', json=request.model_dump(by_alias=True))
 
     def make_purchase_operation(self, card_id: str, account_id: str) -> MakePurchaseOperationResponseSchema:
         """
@@ -232,7 +233,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными операции (status, amount, cardId, accountId)
         :return: объект httpx.Response с данными созданной операции
         """
-        return self.post('/api/v1/operations/make-bill-payment-operation', json=request.model_dump(by_alias=True))
+        return self.post(f'{APIRoutes.OPERATIONS}/make-bill-payment-operation', json=request.model_dump(by_alias=True))
 
     def make_bill_payment_operation(self, card_id: str, account_id: str) -> MakeBillPaymentOperationResponseSchema:
         """
@@ -254,7 +255,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными операции (status, amount, cardId, accountId)
         :return: объект httpx.Response с данными созданной операции
         """
-        return self.post('/api/v1/operations/make-cash-withdrawal-operation', json=request.model_dump(by_alias=True))
+        return self.post(f'{APIRoutes.OPERATIONS}/make-cash-withdrawal-operation', json=request.model_dump(by_alias=True))
 
     def make_cash_withdrawal_operation(self, card_id: str,
                                        account_id: str) -> MakeCashWithdrawalOperationResponseSchema:
