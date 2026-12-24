@@ -11,6 +11,7 @@ from clients.http.gateway.users.schema import (
     CreateUserResponseSchema,
     CreateUserRequestSchema
 )
+from tools.routes import APIRoutes
 
 
 class UsersGatewayHTTPClient(HTTPClient):
@@ -24,8 +25,8 @@ class UsersGatewayHTTPClient(HTTPClient):
         :return: объект httpx.Response с данными пользователя
         """
         return self.get(
-            f"/api/v1/users/{user_id}",
-            extensions=HTTPClientExtensions(route="/api/v1/users/{user_id}")
+            f"{APIRoutes.USERS}/{user_id}",
+            extensions=HTTPClientExtensions(route=f"{APIRoutes.USERS}/{{user_id}}")
         )
 
     def create_user_api(self, request: CreateUserRequestSchema) -> Response:
@@ -34,7 +35,7 @@ class UsersGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными пользователя (email, lastName, firstName, middleName, phoneNumber)
         :return: объект httpx.Response с данными созданного пользователя
         """
-        return self.post(f"/api/v1/users", json=request.model_dump(by_alias=True))
+        return self.post(APIRoutes.USERS, json=request.model_dump(by_alias=True))
 
     def get_user(self, user_id: str) -> GetUserResponseSchema:
         """

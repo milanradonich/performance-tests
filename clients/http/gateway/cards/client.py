@@ -7,6 +7,7 @@ from clients.http.gateway.cards.schema import (IssueVirtualCardRequestSchema,
                                                IssuePhysicalCardRequestSchema,
                                                IssueVirtualCardResponseSchema, IssuePhysicalCardResponseSchema
                                                )
+from tools.routes import APIRoutes
 
 
 class CardsGatewayHTTPClient(HTTPClient):
@@ -18,7 +19,7 @@ class CardsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными пользователя и счета
         :return: ответ от сервера (httpx.Response)
         """
-        return self.post(f"/api/v1/cards/issue-virtual-card", json=request.model_dump(by_alias=True))
+        return self.post(f"{APIRoutes.CARDS}/issue-virtual-card", json=request.model_dump(by_alias=True))
 
     def issue_physical_card_api(self, request: IssuePhysicalCardRequestSchema) -> Response:
         """
@@ -26,7 +27,7 @@ class CardsGatewayHTTPClient(HTTPClient):
         :param request: словарь с данными пользователя и счета
         :return: ответ от сервера (httpx.Response)
         """
-        return self.post(f"/api/v1/cards/issue-physical-card", request.model_dump(by_alias=True))
+        return self.post(f"{APIRoutes.CARDS}/issue-physical-card", request.model_dump(by_alias=True))
 
     def issue_virtual_card(self, user_id: str, account_id: str) -> IssueVirtualCardResponseSchema:
         """
