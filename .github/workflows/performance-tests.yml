@@ -36,13 +36,13 @@ jobs:
     steps:
       # 1. Клонируем репозиторий, в котором находится YAML-файл
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       # 2. Устанавливаем Python (используется в Locust)
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.14'  # Версия Python, соответствующая проекту
+          python-version: '3.12'  # Версия Python, соответствующая проекту
 
       # 3. Клонируем репозиторий с урезанным docker-compose стендом и Dockerfile-ами
       - name: Clone test services
