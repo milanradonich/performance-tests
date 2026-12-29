@@ -2,8 +2,6 @@
 .idea/
 __pycache__/
 *.pyc
-.env
-gitignore
 dumps/
 report.html
 report.json
